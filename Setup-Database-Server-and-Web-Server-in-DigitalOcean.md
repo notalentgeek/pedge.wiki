@@ -1,4 +1,3 @@
-# DigitalOcean Setup.
 * Open web browser.
 * Go to [https://www.digitalocean.com/](https://www.digitalocean.com/).
 * Login into DigitalOcean with credentials from patron.
