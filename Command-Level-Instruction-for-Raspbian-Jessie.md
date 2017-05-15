@@ -39,7 +39,15 @@ sudo /bin/sh -c 'printf "\n@xset s noblank\n@xset s off\n@xset -dpms" >> /etc/xd
 ```
 
 # Setup `cron`.
-sudo /home/pi/pedge/script/raspbian_jessie/cron.sh
+## Make launcher executable.
+```
+chmod +x /home/pi/pedge/launcher/raspbian_jessie.sh
+```
+
+## Add Cron job.
+```
+echo -e "$(sudo crontab -u root -l)\n@reboot sh /home/pi/pedge/launcher/raspbian_jessie.sh >/home/pi/log_pedge_cron 2>&1" | sudo crontab -u root -
+```
 
 # Setup `pyalsaaudio`.
 sudo /home/pi/pedge/script/raspbian_jessie/pyalsaaudio.sh
