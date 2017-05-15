@@ -9,11 +9,6 @@ yes | sudo DEBIAN_FRONTEND=noninteractive apt-get -yq update
 yes | sudo DEBIAN_FRONTEND=noninteractive apt-get -yq upgrade
 ```
 
-# Make shell scripts to be executable
-```
-sudo chmod +x /home/pi/pedge/script/raspbian_jessie/*
-```
-
 # Prevent screen saver
 ### Configure `/etc/kbd/config`
 ```
