@@ -48,4 +48,6 @@ sudo rm -rf /home/pi/.cache/pip
 ```
 
 # Reboot.
+```
 reboot
+```
