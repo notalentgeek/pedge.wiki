@@ -206,8 +206,8 @@ ctl.!default{
 
 ## Configure Alsa for USB audio driver
 * `sudo nano /usr/share/alsa/alsa.conf`.
-* Search for `defaults.ctl.card 0` and replace it with `defaults.ctl.card 1`. If you cannot find it go to next step.
-* Search for `defaults.pcm.card 0` and replace it with `defaults.pcm.card 1`. If you cannot find it go to next step.
-* Search for `defaults.pcm.device 0` and replace it with `defaults.pcm.device 1`. If you cannot find it go to next step.
-* Search for `defaults.pcm.subdevice 0` and replace it with `defaults.pcm.subdevice -1`. If you cannot find it go to next step.
-* Search for `defaults.pcm.subdevice 1` and replace it with `defaults.pcm.subdevice -1`. If you cannot find it go to next step.
+* Search for `defaults.ctl.card 0` and replace it with `defaults.ctl.card 1`.
+* Search for `defaults.pcm.card 0` and replace it with `defaults.pcm.card 1`.
+* Search for `defaults.pcm.device 0` and replace it with `defaults.pcm.device 1`.
+* Search for `defaults.pcm.subdevice 0` and replace it with `defaults.pcm.subdevice -1`.
+* Search for `defaults.pcm.subdevice 1` and replace it with `defaults.pcm.subdevice -1`.
