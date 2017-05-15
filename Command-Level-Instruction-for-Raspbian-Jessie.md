@@ -18,7 +18,7 @@ sudo sed -ie "s/POWERDOWN_TIME=30/POWERDOWN_TIME=0/g" /etc/kbd/config
 
 ### Configure LightDM
 ```
-sudo sed -ie "s/###xserver-command=X/xserver-command=X -s 0 -dpms/g" /etc/lightdm/lightdm.conf
+sudo sed -ie "s/#xserver-command=X/xserver-command=X -s 0 -dpms/g" /etc/lightdm/lightdm.conf
 ```
 
 ### Configure LXSession in `/etc/xdg/lxsession/LXDE-pi/autostart`
