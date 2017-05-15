@@ -40,6 +40,7 @@ sudo sed -ie "s/POWERDOWN_TIME=30/POWERDOWN_TIME=0/g" /etc/kbd/config
 ```
 sudo sed -ie "s/#xserver-command=X/xserver-command=X -s 0 -dpms/g" /etc/lightdm/lightdm.conf
 ```
+* Stop timer and report to patron.
 
 ### Configure LXSession in `/etc/xdg/lxsession/LXDE-pi/autostart`
 #### Software level instruction
@@ -58,6 +59,7 @@ sudo sed -ie "s/#xserver-command=X/xserver-command=X -s 0 -dpms/g" /etc/lightdm/
 ```
 sudo /bin/sh -c 'printf "\n@xset s noblank\n@xset s off\n@xset -dpms" >> /etc/xdg/lxsession/LXDE-pi/autostart'
 ```
+* Stop timer and report to patron.
 
 ### Configure LXSession in `/etc/xdg/lxsession/LXDE/autostart`
 #### Software level instruction
@@ -76,6 +78,7 @@ sudo /bin/sh -c 'printf "\n@xset s noblank\n@xset s off\n@xset -dpms" >> /etc/xd
 ```
 sudo /bin/sh -c 'printf "\n@xset s noblank\n@xset s off\n@xset -dpms" >> /etc/xdg/lxsession/LXDE/autostart'
 ```
+* Stop timer and report to patron.
 
 # Setup `pyalsaaudio`
 ### Install packages
@@ -115,6 +118,7 @@ python3 setup.py install
 ```
 yes | sudo DEBIAN_FRONTEND=noninteractive apt-get -yq install lirc liblircclient-dev
 ```
+* Stop timer and report to patron.
 
 ### Configure boot setup
 #### Software level instruction
@@ -124,12 +128,14 @@ yes | sudo DEBIAN_FRONTEND=noninteractive apt-get -yq install lirc liblircclient
 ```
 dtoverlay=lirc-rpi,gpio_in_pin=23,gpio_out_pin=22
 ```
+* Stop timer and report to patron.
 #### Command level instruction
 * Start timer.
 * In terminal copy-paste this command.
 ```
 sudo /bin/sh -c 'printf "\ndtoverlay=lirc-rpi,gpio_in_pin=23,gpio_out_pin=22" >> /boot/config.txt'
 ```
+* Stop timer and report to patron.
 
 ### Configure GPIO for IR transceiver
 #### Software level instruction
@@ -140,12 +146,14 @@ sudo /bin/sh -c 'printf "\ndtoverlay=lirc-rpi,gpio_in_pin=23,gpio_out_pin=22" >>
 lirc_dev
 lirc_rpi gpio_in_pin=23 gpio_out_pin=22
 ```
+* Stop timer and report to patron.
 #### Command level instruction
 * Start timer.
 * In terminal copy-paste this command.
 ```
 sudo /bin/sh -c 'printf ""\nlirc_dev\nlirc_rpi gpio_in_pin=23 gpio_out_pin=22"" >> /etc/modules'
 ```
+* Stop timer and report to patron.
 
 ### Create local LIRC run commands
 #### Software level instruction
@@ -176,6 +184,7 @@ end
 ```
 sudo /bin/sh -c 'printf "\nbegin\n    button = KEY_1\n    config = KEY_1\n    prog = pysoc\nend\nbegin\n    button = KEY_2\n    config = KEY_2\n    prog = pysoc\nend\nbegin\n    button = KEY_3\n    config = KEY_3\n    prog = pysoc\nend" > /home/pi/.lircrc'
 ```
+* Stop timer and report to patron.
 
 ### Create system - wide LIRC run commands
 #### Software level instruction
@@ -206,6 +215,7 @@ end
 ```
 sudo /bin/sh -c 'printf "\nbegin\n    button = KEY_1\n    config = KEY_1\n    prog = pysoc\nend\nbegin\n    button = KEY_2\n    config = KEY_2\n    prog = pysoc\nend\nbegin\n    button = KEY_3\n    config = KEY_3\n    prog = pysoc\nend" > /etc/lirc/lircrc'
 ```
+* Stop timer and report to patron.
 
 ### Delete hardware configuration
 * Start timer.
@@ -246,6 +256,7 @@ LIRCMD_CONF=\"\"
 ```
 sudo /bin/sh -c 'printf "\n########################################################\n# /etc/lirc/hardware.conf\n#\n# Arguments which will be used when launching lircd\nLIRCD_ARGS=\"--uinput\"\n\n# Do not start lircmd even if there seems to be a good config file\n# START_LIRCMD=false\n\n# Do not start irexec, even if a good config file seems to exist.\n# START_IREXEC=false\n\n# Try to load appropriate kernel modules\nLOAD_MODULES=true\n\n# Run \"lircd --driver=help\" for a list of supported drivers.\nDRIVER=\"default\"\n# usually /dev/lirc0 is the correct setting for systems using udev\nDEVICE=\"/dev/lirc0\"\nMODULES=\"lirc_rpi\"\n\n# Default configuration files for your hardware if any\nLIRCD_CONF=\"\"\nLIRCMD_CONF=\"\"\n########################################################" > /etc/lirc/hardware.conf'
 ```
+* Stop timer and report to patron.
 
 ### Delete IR dictionary
 * Start timer.
@@ -253,6 +264,7 @@ sudo /bin/sh -c 'printf "\n#####################################################
 ```
 sudo rm /etc/lirc/lircd.conf
 ```
+* Stop timer and report to patron.
 
 ### Create IR dictionary
 #### Software level instruction
@@ -295,6 +307,7 @@ end remote
 ```
 sudo /bin/sh -c 'printf "\n# Please make this file available to others\n# by sending it to <lirc@bartelmus.de>\n#\n# this config file was automatically generated\n# using lirc-0.9.0-pre1(default) on Sat Jan  7 22:45:56 2017\n#\n# contributed by \n#\n# brand:                       /home/pi/lircd.conf\n# model no. of remote control: \n# devices being controlled by this remote:\n#\nbegin remote\n  name  pysoc\n  bits           13\n  flags RC5|CONST_LENGTH\n  eps            30\n  aeps          100\n  one           924   840\n  zero          924   840\n  plead         970\n  gap          113287\n  toggle_bit_mask 0x0\n      begin codes\n          KEY_1                    0x1001\n          KEY_2                    0x1002\n          KEY_3                    0x1003\n      end codes\nend remote" > /etc/lirc/lircd.conf'
 ```
+* Stop timer and report to patron.
 
 ### Stop LIRC service
 * Start timer.
@@ -308,6 +321,7 @@ sudo /etc/init.d/lirc stop
 ```
 sudo /etc/init.d/lirc start
 ```
+* Stop timer and report to patron.
 
 # Setup PICamera
 ### Configure boot setup
@@ -337,6 +351,7 @@ sudo /bin/sh -c 'printf "\nstart_x=1\ngpu_mem=128" >> /boot/config.txt'
 ```
 yes | sudo DEBIAN_FRONTEND=noninteractive apt-get -yq install python-dev python-pip python3-dev python3-pip
 ```
+* Stop timer and report to patron.
 
 ### Download PortAudio Stable version 19 source codes
 * Start timer.
@@ -350,6 +365,7 @@ wget http://www.portaudio.com/archives/pa_stable_v19_20140130.tgz -P /home/pi
 ```
 tar xf /home/pi/pa_stable_v19_20140130.tgz -C /home/pi
 ```
+* Stop timer and report to patron.
 
 ### Change directory to `/home/pi/portaudio
 * Start timer.
@@ -357,6 +373,7 @@ tar xf /home/pi/pa_stable_v19_20140130.tgz -C /home/pi
 ```
 cd /home/pi/portaudio
 ```
+* Stop timer and report to patron.
 
 ### Configure PortAudio Stable version 19
 * Start timer.
@@ -364,6 +381,7 @@ cd /home/pi/portaudio
 ```
 ./configure
 ```
+* Stop timer and report to patron.
 
 ### Compile PortAudio Stable version 19
 * Start timer.
@@ -371,6 +389,7 @@ cd /home/pi/portaudio
 ```
 make
 ```
+* Stop timer and report to patron.
 
 ### Install PortAudio Stable version 19
 * Start timer.
@@ -378,6 +397,7 @@ make
 ```
 sudo make install
 ```
+* Stop timer and report to patron.
 
 ### Change directory to `/home/pi`
 * Start timer.
@@ -385,6 +405,7 @@ sudo make install
 ```
 cd /home/pi
 ```
+* Stop timer and report to patron.
 
 ### Configure `/home/pi/.bashrc` for PortAudio Stable version 19
 #### Software level instruction
@@ -406,6 +427,7 @@ export PATH
 ```
 sudo /bin/sh -c 'printf "\nLD_LIBRARY_PATH=\"/usr/local/lib\"\nexport LD_LIBRARY_PATH\nLD_RUN_PATH=\"/usr/local/lib\"\nexport LD_RUN_PATH\nPATH=$PATH:/usr/local/lib/\nexport PATH" >> /home/pi/.bashrc'
 ```
+* Stop timer and report to patron.
 
 ### Install PyAudio package from `pip`
 * Start timer.
@@ -413,6 +435,7 @@ sudo /bin/sh -c 'printf "\nLD_LIBRARY_PATH=\"/usr/local/lib\"\nexport LD_LIBRARY
 ```
 sudo pip install pyaudio
 ```
+* Stop timer and report to patron.
 
 ### Install PyAudio package from `pip3`
 * Start timer.
@@ -420,6 +443,7 @@ sudo pip install pyaudio
 ```
 sudo pip3 install pyaudio
 ```
+* Stop timer and report to patron.
 
 ### Delete `pip` cache
 * In terminal copy-paste this command.
@@ -448,6 +472,7 @@ ctl.!default{
 ```
 sudo /bin/sh -c 'printf "\npcm.!default{\n    type hw card 1\n}\nctl.!default{\n    type hw card 1\n}" > /etc/asound.conf'
 ```
+* Stop timer and report to patron.
 
 ### Create Alsa run command for local USB audio driver
 #### Software level instruction
@@ -469,6 +494,7 @@ ctl.!default{
 ```
 sudo /bin/sh -c 'printf "\npcm.!default{\n    type hw card 1\n}\nctl.!default{\n    type hw card 1\n}" > /home/pi/.asoundrc'
 ```
+* Stop timer and report to patron.
 
 ### Configure Alsa for USB audio driver
 #### Software level instruction
@@ -490,6 +516,7 @@ sudo sed -ie "s/defaults.pcm.device 0/defaults.pcm.device 1/g" /usr/share/alsa/a
 sudo sed -ie "s/defaults.pcm.subdevice 0/defaults.pcm.subdevice -1/g" /usr/share/alsa/alsa.conf
 sudo sed -ie "s/defaults.pcm.subdevice 1/defaults.pcm.subdevice -1/g" /usr/share/alsa/alsa.conf
 ```
+* Stop timer and report to patron.
 
 # Install packages from `pip3`
 * In terminal copy-paste this command.
