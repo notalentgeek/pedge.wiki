@@ -26,4 +26,4 @@
 * Wait until installation finished.
 * Open web browser.
 * Go to https://<paste IP address>:5000 for web server.
-* Go to https://<paste IP address>:8080 for database server.
+* Go to http://<paste IP address>:8080 for database server.
