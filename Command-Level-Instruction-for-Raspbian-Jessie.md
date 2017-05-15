@@ -3,12 +3,12 @@
 * In terminal and run `sudo nano /etc/kbd/config`.
 * Search for `BLANK_TIME=30` and replace it with `BLANK_TIME=0`.
 * Search for `POWERDOWN_TIME=30` and replace it with `POWERDOWN_TIME=0`.
-* CTRL + X, Y, ENTER.
+* Press CTRL + X, then press Y, then press ENTER..
 
 ### Configure LightDM
 * In terminal and run `sudo nano /etc/lightdm/lightdm.conf`.
 * Search for `#xserver-command=X` and replace it with `xserver-command=X -s 0 -dpms`.
-* CTRL + X, Y, ENTER.
+* Press CTRL + X, then press Y, then press ENTER..
 
 ### Configure LXSession in `/etc/xdg/lxsession/LXDE-pi/autostart`
 * In terminal and run `sudo nano /etc/lightdm/lightdm.conf`.
@@ -18,7 +18,7 @@
 @xset s off
 @xset -dpms
 ```
-* CTRL + X, Y, ENTER.
+* Press CTRL + X, then press Y, then press ENTER..
 
 ### Configure LXSession in `/etc/xdg/lxsession/LXDE/autostart`
 * In terminal and run `sudo nano /etc/xdg/lxsession/LXDE/autostart`.
@@ -28,7 +28,7 @@
 @xset s off
 @xset -dpms
 ```
-* CTRL + X, Y, ENTER.
+* Press CTRL + X, then press Y, then press ENTER..
 
 # Setup `cron`
 ### Add Cron job
@@ -37,7 +37,7 @@
 ```
 @reboot sh /home/pi/pedge/launcher/raspbian_jessie.sh >/home/pi/log_pedge_cron 2>&1
 ```
-* CTRL + X, Y, ENTER.
+* Press CTRL + X, then press Y, then press ENTER..
 
 # Setup LIRC
 ## Configure boot setup
@@ -46,7 +46,7 @@
 ```
 dtoverlay=lirc-rpi,gpio_in_pin=23,gpio_out_pin=22
 ```
-* CTRL + X, Y, ENTER.
+* Press CTRL + X, then press Y, then press ENTER..
 
 ## Configure GPIO for IR transceiver
 * In terminal and run `sudo nano /etc/modules`.
@@ -55,7 +55,7 @@ dtoverlay=lirc-rpi,gpio_in_pin=23,gpio_out_pin=22
 lirc_dev
 lirc_rpi gpio_in_pin=23 gpio_out_pin=22
 ```
-* CTRL + X, Y, ENTER.
+* Press CTRL + X, then press Y, then press ENTER..
 
 ## Create local LIRC run commands
 * In terminal and run `sudo nano /home/pi/.lircrc`.
@@ -77,7 +77,7 @@ begin
     prog = pysoc
 end
 ```
-* CTRL + X, Y, ENTER.
+* Press CTRL + X, then press Y, then press ENTER..
 
 ## Create system - wide LIRC run commands
 * In terminal and run `sudo nano /etc/lirc/lircrc`.
@@ -99,7 +99,7 @@ begin
     prog = pysoc
 end
 ```
-* CTRL + X, Y, ENTER.
+* Press CTRL + X, then press Y, then press ENTER..
 
 ## Create hardware configuration
 * In terminal and run `sudo nano /etc/lirc/hardware.conf`.
@@ -126,7 +126,7 @@ LIRCD_CONF=\"\"
 LIRCMD_CONF=\"\"
 ########################################################
 ```
-* CTRL + X, Y, ENTER.
+* Press CTRL + X, then press Y, then press ENTER..
 
 ## Create IR dictionary
 * In terminal and run `sudo nano /etc/lirc/lircd.conf`.
@@ -162,7 +162,7 @@ begin remote
       end codes
 end remote
 ```
-* CTRL + X, Y, ENTER.
+* Press CTRL + X, then press Y, then press ENTER..
 
 # Setup PICamera
 ## Configure boot setup
@@ -176,7 +176,7 @@ start_x=0
 start_x=1
 gpu_mem=128
 ```
-* CTRL + X, Y, ENTER.
+* Press CTRL + X, then press Y, then press ENTER..
 
 # Setup PyAudio
 ## Configure `/home/pi/.bashrc` for PortAudio Stable version 19
@@ -190,7 +190,7 @@ export LD_RUN_PATH
 PATH=$PATH:/usr/local/lib/
 export PATH
 ```
-* CTRL + X, Y, ENTER.
+* Press CTRL + X, then press Y, then press ENTER..
 
 # Setup USB audio driver
 ## Create Alsa run command for system - wide USB audio driver
@@ -204,7 +204,7 @@ ctl.!default{
     type hw card 1
 }
 ```
-* CTRL + X, Y, ENTER.
+* Press CTRL + X, then press Y, then press ENTER..
 
 ## Create Alsa run command for local USB audio driver
 * In terminal and run `sudo nano /home/pi/.asoundrc`.
@@ -217,7 +217,7 @@ ctl.!default{
     type hw card 1
 }
 ```
-* CTRL + X, Y, ENTER.
+* Press CTRL + X, then press Y, then press ENTER..
 
 ## Configure Alsa for USB audio driver
 * In terminal and run `sudo nano /usr/share/alsa/alsa.conf`.
@@ -226,4 +226,4 @@ ctl.!default{
 * Search for `defaults.pcm.device 0` and replace it with `defaults.pcm.device 1`.
 * Search for `defaults.pcm.subdevice 0` and replace it with `defaults.pcm.subdevice -1`.
 * Search for `defaults.pcm.subdevice 1` and replace it with `defaults.pcm.subdevice -1`.
-* CTRL + X, Y, ENTER.
+* Press CTRL + X, then press Y, then press ENTER..
