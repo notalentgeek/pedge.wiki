@@ -16,3 +16,18 @@
 @xset s off
 @xset -dpms
 ```
+
+### Configure LXSession in `/etc/xdg/lxsession/LXDE/autostart`
+* `sudo nano /etc/xdg/lxsession/LXDE/autostart`.
+* Add these lines.
+```
+@xset s noblank
+@xset s off
+@xset -dpms
+```
+
+# Setup `cron`
+### Make launcher executable
+```
+chmod +x /home/pi/pedge/launcher/raspbian_jessie.sh
+```
