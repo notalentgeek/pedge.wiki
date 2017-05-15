@@ -11,6 +11,13 @@ yes | sudo DEBIAN_FRONTEND=noninteractive apt-get -yq upgrade
 
 # Prevent screen saver
 ### Configure `/etc/kbd/config`
+#### Software level instruction
+* In terminal run `sudo nano /etc/kbd/config`.
+* Search for `BLANK_TIME=30` and replace it with `BLANK_TIME=0`.
+* Search for `POWERDOWN_TIME=30` and replace it with `POWERDOWN_TIME=0`.
+* Press CTRL + X, then press Y, then press ENTER.
+#### Command level instruction
+* In terminal run these commands. 
 ```
 sudo sed -ie "s/BLANK_TIME=30/BLANK_TIME=0/g" /etc/kbd/config
 sudo sed -ie "s/POWERDOWN_TIME=30/POWERDOWN_TIME=0/g" /etc/kbd/config
