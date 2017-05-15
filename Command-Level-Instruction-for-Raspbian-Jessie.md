@@ -17,34 +17,34 @@ sudo chmod +x /home/pi/pedge/script/raspbian_jessie/*
 ```
 
 # Prevent screen saver.
-## Configure `/etc/kbd/config`.
+### Configure `/etc/kbd/config`.
 ```
 sudo sed -ie "s/BLANK_TIME=30/BLANK_TIME=0/g" /etc/kbd/config
 sudo sed -ie "s/POWERDOWN_TIME=30/POWERDOWN_TIME=0/g" /etc/kbd/config
 ```
 
-## Configure LightDM.
+### Configure LightDM.
 ```
-sudo sed -ie "s/##xserver-command=X/xserver-command=X -s 0 -dpms/g" /etc/lightdm/lightdm.conf
+sudo sed -ie "s/###xserver-command=X/xserver-command=X -s 0 -dpms/g" /etc/lightdm/lightdm.conf
 ```
 
-## Configure LXSession in `/etc/xdg/lxsession/LXDE-pi/autostart`.
+### Configure LXSession in `/etc/xdg/lxsession/LXDE-pi/autostart`.
 ```
 sudo /bin/sh -c 'printf "\n@xset s noblank\n@xset s off\n@xset -dpms" >> /etc/xdg/lxsession/LXDE-pi/autostart'
 ```
 
-## Configure LXSession in `/etc/xdg/lxsession/LXDE/autostart`.
+### Configure LXSession in `/etc/xdg/lxsession/LXDE/autostart`.
 ```
 sudo /bin/sh -c 'printf "\n@xset s noblank\n@xset s off\n@xset -dpms" >> /etc/xdg/lxsession/LXDE/autostart'
 ```
 
 # Setup `cron`.
-## Make launcher executable.
+### Make launcher executable.
 ```
 chmod +x /home/pi/pedge/launcher/raspbian_jessie.sh
 ```
 
-## Add Cron job.
+### Add Cron job.
 ```
 echo -e "$(sudo crontab -u root -l)\n@reboot sh /home/pi/pedge/launcher/raspbian_jessie.sh >/home/pi/log_pedge_cron 2>&1" | sudo crontab -u root -
 ```
