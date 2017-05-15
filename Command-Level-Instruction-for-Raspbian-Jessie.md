@@ -13,12 +13,6 @@ yes | sudo DEBIAN_FRONTEND=noninteractive apt-get -yq upgrade
 
 # Prevent screen saver
 ### Configure `/etc/kbd/config`
-#### Software level instruction
-* __*Start timer.*__
-* In terminal run `sudo nano /etc/kbd/config`.
-* Search for `BLANK_TIME=30` and replace it with `BLANK_TIME=0`.
-* Search for `POWERDOWN_TIME=30` and replace it with `POWERDOWN_TIME=0`.
-* __*Stop timer and report to patron.*__
 #### Command level instruction
 * __*Start timer.*__
 * In terminal copy-paste these commands.
@@ -27,13 +21,14 @@ sudo sed -ie "s/BLANK_TIME=30/BLANK_TIME=0/g" /etc/kbd/config &&
 sudo sed -ie "s/POWERDOWN_TIME=30/POWERDOWN_TIME=0/g" /etc/kbd/config
 ```
 * __*Stop timer and report to patron.*__
-
-### Configure LightDM
 #### Software level instruction
 * __*Start timer.*__
-* In terminal run `sudo nano /etc/lightdm/lightdm.conf`.
-* Search for `#xserver-command=X` and replace it with `xserver-command=X -s 0 -dpms`.
+* In terminal run `sudo nano /etc/kbd/config`.
+* Search for `BLANK_TIME=30` and replace it with `BLANK_TIME=0`.
+* Search for `POWERDOWN_TIME=30` and replace it with `POWERDOWN_TIME=0`.
 * __*Stop timer and report to patron.*__
+
+### Configure LightDM
 #### Command level instruction
 * __*Start timer.*__
 * In terminal copy-paste this command.
@@ -41,8 +36,20 @@ sudo sed -ie "s/POWERDOWN_TIME=30/POWERDOWN_TIME=0/g" /etc/kbd/config
 sudo sed -ie "s/#xserver-command=X/xserver-command=X -s 0 -dpms/g" /etc/lightdm/lightdm.conf
 ```
 * __*Stop timer and report to patron.*__
+#### Software level instruction
+* __*Start timer.*__
+* In terminal run `sudo nano /etc/lightdm/lightdm.conf`.
+* Search for `#xserver-command=X` and replace it with `xserver-command=X -s 0 -dpms`.
+* __*Stop timer and report to patron.*__
 
 ### Configure LXSession in `/etc/xdg/lxsession/LXDE-pi/autostart`
+#### Command level instruction
+* __*Start timer.*__
+* In terminal copy-paste this command.
+```
+sudo /bin/sh -c 'printf "\n@xset s noblank\n@xset s off\n@xset -dpms" >> /etc/xdg/lxsession/LXDE-pi/autostart'
+```
+* __*Stop timer and report to patron.*__
 #### Software level instruction
 * __*Start timer.*__
 * In terminal run `sudo nano /etc/lightdm/lightdm.conf`.
@@ -53,15 +60,15 @@ sudo sed -ie "s/#xserver-command=X/xserver-command=X -s 0 -dpms/g" /etc/lightdm/
 @xset -dpms
 ```
 * __*Stop timer and report to patron.*__
+
+### Configure LXSession in `/etc/xdg/lxsession/LXDE/autostart`
 #### Command level instruction
 * __*Start timer.*__
 * In terminal copy-paste this command.
 ```
-sudo /bin/sh -c 'printf "\n@xset s noblank\n@xset s off\n@xset -dpms" >> /etc/xdg/lxsession/LXDE-pi/autostart'
+sudo /bin/sh -c 'printf "\n@xset s noblank\n@xset s off\n@xset -dpms" >> /etc/xdg/lxsession/LXDE/autostart'
 ```
 * __*Stop timer and report to patron.*__
-
-### Configure LXSession in `/etc/xdg/lxsession/LXDE/autostart`
 #### Software level instruction
 * __*Start timer.*__
 * In terminal run `sudo nano /etc/xdg/lxsession/LXDE/autostart`.
@@ -70,13 +77,6 @@ sudo /bin/sh -c 'printf "\n@xset s noblank\n@xset s off\n@xset -dpms" >> /etc/xd
 @xset s noblank
 @xset s off
 @xset -dpms
-```
-* __*Stop timer and report to patron.*__
-#### Command level instruction
-* __*Start timer.*__
-* In terminal copy-paste this command.
-```
-sudo /bin/sh -c 'printf "\n@xset s noblank\n@xset s off\n@xset -dpms" >> /etc/xdg/lxsession/LXDE/autostart'
 ```
 * __*Stop timer and report to patron.*__
 
@@ -121,6 +121,13 @@ yes | sudo DEBIAN_FRONTEND=noninteractive apt-get -yq install lirc liblircclient
 * __*Stop timer and report to patron.*__
 
 ### Configure boot setup
+#### Command level instruction
+* __*Start timer.*__
+* In terminal copy-paste this command.
+```
+sudo /bin/sh -c 'printf "\ndtoverlay=lirc-rpi,gpio_in_pin=23,gpio_out_pin=22" >> /boot/config.txt'
+```
+* __*Stop timer and report to patron.*__
 #### Software level instruction
 * __*Start timer.*__
 * In terminal run `sudo nano /boot/config.txt`.
@@ -129,15 +136,15 @@ yes | sudo DEBIAN_FRONTEND=noninteractive apt-get -yq install lirc liblircclient
 dtoverlay=lirc-rpi,gpio_in_pin=23,gpio_out_pin=22
 ```
 * __*Stop timer and report to patron.*__
+
+### Configure GPIO for IR transceiver
 #### Command level instruction
 * __*Start timer.*__
 * In terminal copy-paste this command.
 ```
-sudo /bin/sh -c 'printf "\ndtoverlay=lirc-rpi,gpio_in_pin=23,gpio_out_pin=22" >> /boot/config.txt'
+sudo /bin/sh -c 'printf ""\nlirc_dev\nlirc_rpi gpio_in_pin=23 gpio_out_pin=22"" >> /etc/modules'
 ```
 * __*Stop timer and report to patron.*__
-
-### Configure GPIO for IR transceiver
 #### Software level instruction
 * __*Start timer.*__
 * In terminal run `sudo nano /etc/modules`.
@@ -147,15 +154,15 @@ lirc_dev
 lirc_rpi gpio_in_pin=23 gpio_out_pin=22
 ```
 * __*Stop timer and report to patron.*__
+
+### Create local LIRC run commands
 #### Command level instruction
 * __*Start timer.*__
 * In terminal copy-paste this command.
 ```
-sudo /bin/sh -c 'printf ""\nlirc_dev\nlirc_rpi gpio_in_pin=23 gpio_out_pin=22"" >> /etc/modules'
+sudo /bin/sh -c 'printf "\nbegin\n    button = KEY_1\n    config = KEY_1\n    prog = pysoc\nend\nbegin\n    button = KEY_2\n    config = KEY_2\n    prog = pysoc\nend\nbegin\n    button = KEY_3\n    config = KEY_3\n    prog = pysoc\nend" > /home/pi/.lircrc'
 ```
 * __*Stop timer and report to patron.*__
-
-### Create local LIRC run commands
 #### Software level instruction
 * __*Start timer.*__
 * In terminal run `sudo nano /home/pi/.lircrc`.
@@ -178,15 +185,15 @@ begin
 end
 ```
 * __*Stop timer and report to patron.*__
+
+### Create system - wide LIRC run commands
 #### Command level instruction
 * __*Start timer.*__
 * In terminal copy-paste this command.
 ```
-sudo /bin/sh -c 'printf "\nbegin\n    button = KEY_1\n    config = KEY_1\n    prog = pysoc\nend\nbegin\n    button = KEY_2\n    config = KEY_2\n    prog = pysoc\nend\nbegin\n    button = KEY_3\n    config = KEY_3\n    prog = pysoc\nend" > /home/pi/.lircrc'
+sudo /bin/sh -c 'printf "\nbegin\n    button = KEY_1\n    config = KEY_1\n    prog = pysoc\nend\nbegin\n    button = KEY_2\n    config = KEY_2\n    prog = pysoc\nend\nbegin\n    button = KEY_3\n    config = KEY_3\n    prog = pysoc\nend" > /etc/lirc/lircrc'
 ```
 * __*Stop timer and report to patron.*__
-
-### Create system - wide LIRC run commands
 #### Software level instruction
 * __*Start timer.*__
 * In terminal run `sudo nano /etc/lirc/lircrc`.
@@ -209,13 +216,6 @@ begin
 end
 ```
 * __*Stop timer and report to patron.*__
-#### Command level instruction
-* __*Start timer.*__
-* In terminal copy-paste this command.
-```
-sudo /bin/sh -c 'printf "\nbegin\n    button = KEY_1\n    config = KEY_1\n    prog = pysoc\nend\nbegin\n    button = KEY_2\n    config = KEY_2\n    prog = pysoc\nend\nbegin\n    button = KEY_3\n    config = KEY_3\n    prog = pysoc\nend" > /etc/lirc/lircrc'
-```
-* __*Stop timer and report to patron.*__
 
 ### Delete hardware configuration
 * __*Start timer.*__
@@ -225,6 +225,12 @@ sudo rm /etc/lirc/hardware.conf
 ```
 
 ### Create hardware configuration
+#### Command level instruction
+* In terminal copy-paste this command.
+```
+sudo /bin/sh -c 'printf "\n########################################################\n# /etc/lirc/hardware.conf\n#\n# Arguments which will be used when launching lircd\nLIRCD_ARGS=\"--uinput\"\n\n# Do not start lircmd even if there seems to be a good config file\n# START_LIRCMD=false\n\n# Do not start irexec, even if a good config file seems to exist.\n# START_IREXEC=false\n\n# Try to load appropriate kernel modules\nLOAD_MODULES=true\n\n# Run \"lircd --driver=help\" for a list of supported drivers.\nDRIVER=\"default\"\n# usually /dev/lirc0 is the correct setting for systems using udev\nDEVICE=\"/dev/lirc0\"\nMODULES=\"lirc_rpi\"\n\n# Default configuration files for your hardware if any\nLIRCD_CONF=\"\"\nLIRCMD_CONF=\"\"\n########################################################" > /etc/lirc/hardware.conf'
+```
+* __*Stop timer and report to patron.*__
 #### Software level instruction
 * In terminal run `sudo nano /etc/lirc/hardware.conf`.
 * Add these lines.
@@ -251,12 +257,6 @@ LIRCMD_CONF=\"\"
 ########################################################
 ```
 * __*Stop timer and report to patron.*__
-#### Command level instruction
-* In terminal copy-paste this command.
-```
-sudo /bin/sh -c 'printf "\n########################################################\n# /etc/lirc/hardware.conf\n#\n# Arguments which will be used when launching lircd\nLIRCD_ARGS=\"--uinput\"\n\n# Do not start lircmd even if there seems to be a good config file\n# START_LIRCMD=false\n\n# Do not start irexec, even if a good config file seems to exist.\n# START_IREXEC=false\n\n# Try to load appropriate kernel modules\nLOAD_MODULES=true\n\n# Run \"lircd --driver=help\" for a list of supported drivers.\nDRIVER=\"default\"\n# usually /dev/lirc0 is the correct setting for systems using udev\nDEVICE=\"/dev/lirc0\"\nMODULES=\"lirc_rpi\"\n\n# Default configuration files for your hardware if any\nLIRCD_CONF=\"\"\nLIRCMD_CONF=\"\"\n########################################################" > /etc/lirc/hardware.conf'
-```
-* __*Stop timer and report to patron.*__
 
 ### Delete IR dictionary
 * __*Start timer.*__
@@ -267,6 +267,13 @@ sudo rm /etc/lirc/lircd.conf
 * __*Stop timer and report to patron.*__
 
 ### Create IR dictionary
+#### Command level instruction
+* __*Start timer.*__
+* In terminal copy-paste this command.
+```
+sudo /bin/sh -c 'printf "\n# Please make this file available to others\n# by sending it to <lirc@bartelmus.de>\n#\n# this config file was automatically generated\n# using lirc-0.9.0-pre1(default) on Sat Jan  7 22:45:56 2017\n#\n# contributed by \n#\n# brand:                       /home/pi/lircd.conf\n# model no. of remote control: \n# devices being controlled by this remote:\n#\nbegin remote\n  name  pysoc\n  bits           13\n  flags RC5|CONST_LENGTH\n  eps            30\n  aeps          100\n  one           924   840\n  zero          924   840\n  plead         970\n  gap          113287\n  toggle_bit_mask 0x0\n      begin codes\n          KEY_1                    0x1001\n          KEY_2                    0x1002\n          KEY_3                    0x1003\n      end codes\nend remote" > /etc/lirc/lircd.conf'
+```
+* __*Stop timer and report to patron.*__
 #### Software level instruction
 * __*Start timer.*__
 * In terminal run `sudo nano /etc/lirc/lircd.conf`.
@@ -303,13 +310,6 @@ begin remote
 end remote
 ```
 * __*Stop timer and report to patron.*__
-#### Command level instruction
-* __*Start timer.*__
-* In terminal copy-paste this command.
-```
-sudo /bin/sh -c 'printf "\n# Please make this file available to others\n# by sending it to <lirc@bartelmus.de>\n#\n# this config file was automatically generated\n# using lirc-0.9.0-pre1(default) on Sat Jan  7 22:45:56 2017\n#\n# contributed by \n#\n# brand:                       /home/pi/lircd.conf\n# model no. of remote control: \n# devices being controlled by this remote:\n#\nbegin remote\n  name  pysoc\n  bits           13\n  flags RC5|CONST_LENGTH\n  eps            30\n  aeps          100\n  one           924   840\n  zero          924   840\n  plead         970\n  gap          113287\n  toggle_bit_mask 0x0\n      begin codes\n          KEY_1                    0x1001\n          KEY_2                    0x1002\n          KEY_3                    0x1003\n      end codes\nend remote" > /etc/lirc/lircd.conf'
-```
-* __*Stop timer and report to patron.*__
 
 ### Stop LIRC service
 * __*Start timer.*__
@@ -328,6 +328,12 @@ sudo /etc/init.d/lirc start
 
 # Setup PICamera
 ### Configure boot setup
+#### Command level instruction
+* In terminal copy-paste these commands.
+```
+sudo sed -ie "/start_x=0/d" /boot/config.txt
+sudo /bin/sh -c 'printf "\nstart_x=1\ngpu_mem=128" >> /boot/config.txt'
+```
 #### Software level instruction
 * In terminal run `sudo nano /boot/config.txt`.
 * Remove this line.
@@ -340,12 +346,6 @@ start_x=1
 gpu_mem=128
 ```
 * __*Stop timer and report to patron.*__
-#### Command level instruction
-* In terminal copy-paste these commands.
-```
-sudo sed -ie "/start_x=0/d" /boot/config.txt
-sudo /bin/sh -c 'printf "\nstart_x=1\ngpu_mem=128" >> /boot/config.txt'
-```
 
 # Setup PyAudio
 ### Install packages
@@ -411,6 +411,13 @@ cd /home/pi
 * __*Stop timer and report to patron.*__
 
 ### Configure `/home/pi/.bashrc` for PortAudio Stable version 19
+#### Command level instruction
+* __*Start timer.*__
+* In terminal copy-paste this command.
+```
+sudo /bin/sh -c 'printf "\nLD_LIBRARY_PATH=\"/usr/local/lib\"\nexport LD_LIBRARY_PATH\nLD_RUN_PATH=\"/usr/local/lib\"\nexport LD_RUN_PATH\nPATH=$PATH:/usr/local/lib/\nexport PATH" >> /home/pi/.bashrc'
+```
+* __*Stop timer and report to patron.*__
 #### Software level instruction
 * __*Start timer.*__
 * In terminal run `sudo nano /home/pi/.bashrc`.
@@ -422,13 +429,6 @@ LD_RUN_PATH=\"/usr/local/lib\"
 export LD_RUN_PATH
 PATH=$PATH:/usr/local/lib/
 export PATH
-```
-* __*Stop timer and report to patron.*__
-#### Command level instruction
-* __*Start timer.*__
-* In terminal copy-paste this command.
-```
-sudo /bin/sh -c 'printf "\nLD_LIBRARY_PATH=\"/usr/local/lib\"\nexport LD_LIBRARY_PATH\nLD_RUN_PATH=\"/usr/local/lib\"\nexport LD_RUN_PATH\nPATH=$PATH:/usr/local/lib/\nexport PATH" >> /home/pi/.bashrc'
 ```
 * __*Stop timer and report to patron.*__
 
@@ -456,6 +456,13 @@ sudo rm -rf /home/pi/.cache/pip
 
 # Setup USB audio driver
 ### Create Alsa run command for system - wide USB audio driver
+#### Command level instruction
+* __*Start timer.*__
+* In terminal copy-paste this command.
+```
+sudo /bin/sh -c 'printf "\npcm.!default{\n    type hw card 1\n}\nctl.!default{\n    type hw card 1\n}" > /etc/asound.conf'
+```
+* __*Stop timer and report to patron.*__
 #### Software level instruction
 * __*Start timer.*__
 * In terminal run `sudo nano /etc/asound.conf`.
@@ -469,15 +476,15 @@ ctl.!default{
 }
 ```
 * __*Stop timer and report to patron.*__
+
+### Create Alsa run command for local USB audio driver
 #### Command level instruction
 * __*Start timer.*__
 * In terminal copy-paste this command.
 ```
-sudo /bin/sh -c 'printf "\npcm.!default{\n    type hw card 1\n}\nctl.!default{\n    type hw card 1\n}" > /etc/asound.conf'
+sudo /bin/sh -c 'printf "\npcm.!default{\n    type hw card 1\n}\nctl.!default{\n    type hw card 1\n}" > /home/pi/.asoundrc'
 ```
 * __*Stop timer and report to patron.*__
-
-### Create Alsa run command for local USB audio driver
 #### Software level instruction
 * __*Start timer.*__
 * In terminal run `sudo nano /home/pi/.asoundrc`.
@@ -491,15 +498,19 @@ ctl.!default{
 }
 ```
 * __*Stop timer and report to patron.*__
-#### Command level instruction
-* __*Start timer.*__
-* In terminal copy-paste this command.
-```
-sudo /bin/sh -c 'printf "\npcm.!default{\n    type hw card 1\n}\nctl.!default{\n    type hw card 1\n}" > /home/pi/.asoundrc'
-```
-* __*Stop timer and report to patron.*__
 
 ### Configure Alsa for USB audio driver
+#### Command level instruction
+* __*Start timer.*__
+* In terminal copy-paste these commands.
+```
+sudo sed -ie "s/defaults.ctl.card 0/defaults.ctl.card 1/g" /usr/share/alsa/alsa.conf
+sudo sed -ie "s/defaults.pcm.card 0/defaults.pcm.card 1/g" /usr/share/alsa/alsa.conf
+sudo sed -ie "s/defaults.pcm.device 0/defaults.pcm.device 1/g" /usr/share/alsa/alsa.conf
+sudo sed -ie "s/defaults.pcm.subdevice 0/defaults.pcm.subdevice -1/g" /usr/share/alsa/alsa.conf
+sudo sed -ie "s/defaults.pcm.subdevice 1/defaults.pcm.subdevice -1/g" /usr/share/alsa/alsa.conf
+```
+* __*Stop timer and report to patron.*__
 #### Software level instruction
 * __*Start timer.*__
 * In terminal run `sudo nano /usr/share/alsa/alsa.conf`.
@@ -508,17 +519,6 @@ sudo /bin/sh -c 'printf "\npcm.!default{\n    type hw card 1\n}\nctl.!default{\n
 * Search for `defaults.pcm.device 0` and replace it with `defaults.pcm.device 1`.
 * Search for `defaults.pcm.subdevice 0` and replace it with `defaults.pcm.subdevice -1`.
 * Search for `defaults.pcm.subdevice 1` and replace it with `defaults.pcm.subdevice -1`.
-* __*Stop timer and report to patron.*__
-#### Command level instruction
-* __*Start timer.*__
-* In terminal copy-paste this command.
-```
-sudo sed -ie "s/defaults.ctl.card 0/defaults.ctl.card 1/g" /usr/share/alsa/alsa.conf
-sudo sed -ie "s/defaults.pcm.card 0/defaults.pcm.card 1/g" /usr/share/alsa/alsa.conf
-sudo sed -ie "s/defaults.pcm.device 0/defaults.pcm.device 1/g" /usr/share/alsa/alsa.conf
-sudo sed -ie "s/defaults.pcm.subdevice 0/defaults.pcm.subdevice -1/g" /usr/share/alsa/alsa.conf
-sudo sed -ie "s/defaults.pcm.subdevice 1/defaults.pcm.subdevice -1/g" /usr/share/alsa/alsa.conf
-```
 * __*Stop timer and report to patron.*__
 
 # Install packages from `pip3`
