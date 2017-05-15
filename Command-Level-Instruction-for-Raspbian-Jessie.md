@@ -1,9 +1,11 @@
 # Change directory to `/home/pi`
+* In terminal run this command.
 ```
 cd /home/pi
 ```
 
 # Update and upgrade packages
+* In terminal run these commands.
 ```
 yes | sudo DEBIAN_FRONTEND=noninteractive apt-get -yq update
 yes | sudo DEBIAN_FRONTEND=noninteractive apt-get -yq upgrade
@@ -15,9 +17,9 @@ yes | sudo DEBIAN_FRONTEND=noninteractive apt-get -yq upgrade
 * In terminal run `sudo nano /etc/kbd/config`.
 * Search for `BLANK_TIME=30` and replace it with `BLANK_TIME=0`.
 * Search for `POWERDOWN_TIME=30` and replace it with `POWERDOWN_TIME=0`.
-* Press CTRL + X, then press Y, then press ENTER.
+* Stop timer and report to patron..
 #### Command level instruction
-* In terminal run these commands. 
+* In terminal run these commands.
 ```
 sudo sed -ie "s/BLANK_TIME=30/BLANK_TIME=0/g" /etc/kbd/config
 sudo sed -ie "s/POWERDOWN_TIME=30/POWERDOWN_TIME=0/g" /etc/kbd/config
@@ -27,7 +29,7 @@ sudo sed -ie "s/POWERDOWN_TIME=30/POWERDOWN_TIME=0/g" /etc/kbd/config
 #### Software level instruction
 * In terminal run `sudo nano /etc/lightdm/lightdm.conf`.
 * Search for `#xserver-command=X` and replace it with `xserver-command=X -s 0 -dpms`.
-* Press CTRL + X, then press Y, then press ENTER.
+* Stop timer and report to patron..
 #### Command level instruction
 * In terminal run this command.
 ```
@@ -43,7 +45,7 @@ sudo sed -ie "s/#xserver-command=X/xserver-command=X -s 0 -dpms/g" /etc/lightdm/
 @xset s off
 @xset -dpms
 ```
-* Press CTRL + X, then press Y, then press ENTER.
+* Stop timer and report to patron..
 #### Command level instruction
 * In terminal run this command.
 ```
@@ -59,61 +61,47 @@ sudo /bin/sh -c 'printf "\n@xset s noblank\n@xset s off\n@xset -dpms" >> /etc/xd
 @xset s off
 @xset -dpms
 ```
-* Press CTRL + X, then press Y, then press ENTER.
+* Stop timer and report to patron..
 #### Command level instruction
 * In terminal run this command.
 ```
 sudo /bin/sh -c 'printf "\n@xset s noblank\n@xset s off\n@xset -dpms" >> /etc/xdg/lxsession/LXDE/autostart'
 ```
 
-# Setup `cron`
-### Make launcher executable
-```
-chmod +x /home/pi/pedge/launcher/raspbian_jessie.sh
-```
-
-### Add Cron job
-#### Software level instruction
-* In terminal run `sudo crontab -e`.
-* Add this line.
-```
-@reboot sh /home/pi/pedge/launcher/raspbian_jessie.sh >/home/pi/log_pedge_cron 2>&1
-```
-* Press CTRL + X, then press Y, then press ENTER.
-#### Command level instruction
-* In terminal run this command.
-```
-echo -e "$(sudo crontab -u root -l)\n@reboot sh /home/pi/pedge/launcher/raspbian_jessie.sh >/home/pi/log_pedge_cron 2>&1" | sudo crontab -u root -
-```
-
 # Setup `pyalsaaudio`
 ### Install packages
+* In terminal run this command.
 ```
 yes | sudo DEBIAN_FRONTEND=noninteractive apt-get -yq install gcc libasound2-dev python3-dev
 ```
 
 ### Download `pyalsaaudio` source codes
+* In terminal run this command.
 ```
 git clone https://github.com/larsimmisch/pyalsaaudio.git
 ```
 
 ### Change directory to `/home/pi/pyalsaaudio`
+* In terminal run this command.
 ```
 cd /home/pi/pyalsaaudio
 ```
 
 ### Compile `pyalsaaudio` source codes
+* In terminal run this command.
 ```
 python3 setup.py build
 ```
 
 ### Install `pyalsaaudio` source codes
+* In terminal run this command.
 ```
 python3 setup.py install
 ```
 
 # Setup LIRC
 ### Install packages
+* In terminal run this command.
 ```
 yes | sudo DEBIAN_FRONTEND=noninteractive apt-get -yq install lirc liblircclient-dev
 ```
@@ -166,7 +154,7 @@ begin
     prog = pysoc
 end
 ```
-* Press CTRL + X, then press Y, then press ENTER.
+* Stop timer and report to patron..
 #### Command level instruction
 * In terminal run this command.
 ```
@@ -194,7 +182,7 @@ begin
     prog = pysoc
 end
 ```
-* Press CTRL + X, then press Y, then press ENTER.
+* Stop timer and report to patron..
 #### Command level instruction
 * In terminal run this command.
 ```
@@ -202,6 +190,7 @@ sudo /bin/sh -c 'printf "\nbegin\n    button = KEY_1\n    config = KEY_1\n    pr
 ```
 
 ### Delete hardware configuration
+* In terminal run this command.
 ```
 sudo rm /etc/lirc/hardware.conf
 ```
@@ -232,7 +221,7 @@ LIRCD_CONF=\"\"
 LIRCMD_CONF=\"\"
 ########################################################
 ```
-* Press CTRL + X, then press Y, then press ENTER.
+* Stop timer and report to patron..
 #### Command level instruction
 * In terminal run this command.
 ```
@@ -240,6 +229,7 @@ sudo /bin/sh -c 'printf "\n#####################################################
 ```
 
 ### Delete IR dictionary
+* In terminal run this command.
 ```
 sudo rm /etc/lirc/lircd.conf
 ```
@@ -279,7 +269,7 @@ begin remote
       end codes
 end remote
 ```
-* Press CTRL + X, then press Y, then press ENTER.
+* Stop timer and report to patron..
 #### Command level instruction
 * In terminal run this command.
 ```
@@ -287,11 +277,13 @@ sudo /bin/sh -c 'printf "\n# Please make this file available to others\n# by sen
 ```
 
 ### Stop LIRC service
+* In terminal run this command.
 ```
 sudo /etc/init.d/lirc stop
 ```
 
 ### Start LIRC service
+* In terminal run this command.
 ```
 sudo /etc/init.d/lirc start
 ```
@@ -309,7 +301,7 @@ start_x=0
 start_x=1
 gpu_mem=128
 ```
-* Press CTRL + X, then press Y, then press ENTER.
+* Stop timer and report to patron..
 #### Command level instruction
 * In terminal run these commands.
 ```
@@ -318,48 +310,50 @@ sudo /bin/sh -c 'printf "\nstart_x=1\ngpu_mem=128" >> /boot/config.txt'
 ```
 
 # Setup PyAudio
-### Update and upgrade packages
-```
-yes | sudo DEBIAN_FRONTEND=noninteractive apt-get -yq update
-yes | sudo DEBIAN_FRONTEND=noninteractive apt-get -yq upgrade
-```
-
 ### Install packages
+* In terminal run this command.
 ```
 yes | sudo DEBIAN_FRONTEND=noninteractive apt-get -yq install python-dev python-pip python3-dev python3-pip
 ```
 
 ### Download PortAudio Stable version 19 source codes
+* In terminal run this command.
 ```
 wget http://www.portaudio.com/archives/pa_stable_v19_20140130.tgz -P /home/pi
 ```
 
 ### Extract PortAudio Stable version 19 source codes
+* In terminal run this command.
 ```
 tar xf /home/pi/pa_stable_v19_20140130.tgz -C /home/pi
 ```
 
 ### Change directory to `/home/pi/portaudio
+* In terminal run this command.
 ```
 cd /home/pi/portaudio
 ```
 
 ### Configure PortAudio Stable version 19
+* In terminal run this command.
 ```
 ./configure
 ```
 
 ### Compile PortAudio Stable version 19
+* In terminal run this command.
 ```
 make
 ```
 
 ### Install PortAudio Stable version 19
+* In terminal run this command.
 ```
 sudo make install
 ```
 
 ### Change directory to `/home/pi`
+* In terminal run this command.
 ```
 cd /home/pi
 ```
@@ -376,7 +370,7 @@ export LD_RUN_PATH
 PATH=$PATH:/usr/local/lib/
 export PATH
 ```
-* Press CTRL + X, then press Y, then press ENTER.
+* Stop timer and report to patron..
 #### Command level instruction
 * In terminal run this command.
 ```
@@ -384,16 +378,19 @@ sudo /bin/sh -c 'printf "\nLD_LIBRARY_PATH=\"/usr/local/lib\"\nexport LD_LIBRARY
 ```
 
 ### Install PyAudio package from `pip`
+* In terminal run this command.
 ```
 sudo pip install pyaudio
 ```
 
 ### Install PyAudio package from `pip3`
+* In terminal run this command.
 ```
 sudo pip3 install pyaudio
 ```
 
 ### Delete `pip` cache
+* In terminal run this command.
 ```
 sudo rm -rf /home/pi/.cache/pip
 ```
@@ -411,7 +408,7 @@ ctl.!default{
     type hw card 1
 }
 ```
-* Press CTRL + X, then press Y, then press ENTER.
+* Stop timer and report to patron..
 #### Command level instruction
 * In terminal run this command.
 ```
@@ -429,7 +426,7 @@ ctl.!default{
     type hw card 1
 }
 ```
-* Press CTRL + X, then press Y, then press ENTER.
+* Stop timer and report to patron..
 #### Command level instruction
 * In terminal run this command.
 ```
@@ -444,7 +441,7 @@ sudo /bin/sh -c 'printf "\npcm.!default{\n    type hw card 1\n}\nctl.!default{\n
 * Search for `defaults.pcm.device 0` and replace it with `defaults.pcm.device 1`.
 * Search for `defaults.pcm.subdevice 0` and replace it with `defaults.pcm.subdevice -1`.
 * Search for `defaults.pcm.subdevice 1` and replace it with `defaults.pcm.subdevice -1`.
-* Press CTRL + X, then press Y, then press ENTER.
+* Stop timer and report to patron..
 #### Command level instruction
 * In terminal run this command.
 ```
@@ -456,16 +453,19 @@ sudo sed -ie "s/defaults.pcm.subdevice 1/defaults.pcm.subdevice -1/g" /usr/share
 ```
 
 # Install packages from `pip3`
+* In terminal run this command.
 ```
 yes | sudo pip3 install -r /home/pi/pedge/requirement/raspbian_jessie.txt
 ```
 
 # Delete `pip` cache
+* In terminal run this command.
 ```
 sudo rm -rf /home/pi/.cache/pip
 ```
 
 # Reboot
+* In terminal run this command.
 ```
 reboot
 ```
