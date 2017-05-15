@@ -1,15 +1,15 @@
 # Prevent screen saver
 ### Configure `/etc/kbd/config`
-* `sudo nano /etc/kbd/config`.
+* In terminal and run `sudo nano /etc/kbd/config`.
 * Search for `BLANK_TIME=30` and replace it with `BLANK_TIME=0`.
 * Search for `POWERDOWN_TIME=30` and replace it with `POWERDOWN_TIME=0`.
 
 ### Configure LightDM
-* `sudo nano /etc/lightdm/lightdm.conf`.
+* In terminal and run `sudo nano /etc/lightdm/lightdm.conf`.
 * Search for `#xserver-command=X` and replace it with `xserver-command=X -s 0 -dpms`.
 
 ### Configure LXSession in `/etc/xdg/lxsession/LXDE-pi/autostart`
-* `sudo nano /etc/lightdm/lightdm.conf`.
+* In terminal and run `sudo nano /etc/lightdm/lightdm.conf`.
 * Add these lines.
 ```
 @xset s noblank
@@ -18,7 +18,7 @@
 ```
 
 ### Configure LXSession in `/etc/xdg/lxsession/LXDE/autostart`
-* `sudo nano /etc/xdg/lxsession/LXDE/autostart`.
+* In terminal and run `sudo nano /etc/xdg/lxsession/LXDE/autostart`.
 * Add these lines.
 ```
 @xset s noblank
@@ -28,7 +28,7 @@
 
 # Setup `cron`
 ### Add Cron job
-* `sudo crontab -e`.
+* In terminal and run `sudo crontab -e`.
 * Add this line.
 ```
 @reboot sh /home/pi/pedge/launcher/raspbian_jessie.sh >/home/pi/log_pedge_cron 2>&1
@@ -36,14 +36,14 @@
 
 # Setup LIRC
 ## Configure boot setup
-* `sudo nano /boot/config.txt`.
+* In terminal and run `sudo nano /boot/config.txt`.
 * Add this line.
 ```
 dtoverlay=lirc-rpi,gpio_in_pin=23,gpio_out_pin=22
 ```
 
 ## Configure GPIO for IR transceiver
-* `sudo nano /etc/modules`.
+* In terminal and run `sudo nano /etc/modules`.
 * Add these lines.
 ```
 lirc_dev
@@ -51,7 +51,7 @@ lirc_rpi gpio_in_pin=23 gpio_out_pin=22
 ```
 
 ## Create local LIRC run commands
-* `sudo nano /home/pi/.lircrc`.
+* In terminal and run `sudo nano /home/pi/.lircrc`.
 * Add these lines.
 ```
 begin
@@ -72,7 +72,7 @@ end
 ```
 
 ## Create system - wide LIRC run commands
-* `sudo nano /etc/lirc/lircrc`.
+* In terminal and run `sudo nano /etc/lirc/lircrc`.
 * Add these lines.
 ```
 begin
@@ -93,7 +93,7 @@ end
 ```
 
 ## Create hardware configuration
-* `sudo nano /etc/lirc/hardware.conf`.
+* In terminal and run `sudo nano /etc/lirc/hardware.conf`.
 * Add these lines.
 ```
 ########################################################
@@ -119,7 +119,7 @@ LIRCMD_CONF=\"\"
 ```
 
 ## Create IR dictionary
-* `sudo nano /etc/lirc/lircd.conf`.
+* In terminal and run `sudo nano /etc/lirc/lircd.conf`.
 * Add these lines.
 ```
 # Please make this file available to others
@@ -155,7 +155,7 @@ end remote
 
 # Setup PICamera
 ## Configure boot setup
-* `sudo nano /boot/config.txt`.
+* In terminal and run `sudo nano /boot/config.txt`.
 * Remove this line.
 ```
 start_x=0
@@ -168,7 +168,7 @@ gpu_mem=128
 
 # Setup PyAudio
 ## Configure `/home/pi/.bashrc` for PortAudio Stable version 19
-* `sudo nano /home/pi/.bashrc`.
+* In terminal and run `sudo nano /home/pi/.bashrc`.
 * Add these lines.
 ```
 LD_LIBRARY_PATH=\"/usr/local/lib\"
@@ -181,7 +181,7 @@ export PATH
 
 # Setup USB audio driver
 ## Create Alsa run command for system - wide USB audio driver
-* `sudo nano /etc/asound.conf`.
+* In terminal and run `sudo nano /etc/asound.conf`.
 * Add these lines.
 ```
 pcm.!default{
@@ -193,7 +193,7 @@ ctl.!default{
 ```
 
 ## Create Alsa run command for local USB audio driver
-* `sudo nano /home/pi/.asoundrc`.
+* In terminal and run `sudo nano /home/pi/.asoundrc`.
 * Add these lines.
 ```
 pcm.!default{
@@ -205,7 +205,7 @@ ctl.!default{
 ```
 
 ## Configure Alsa for USB audio driver
-* `sudo nano /usr/share/alsa/alsa.conf`.
+* In terminal and run `sudo nano /usr/share/alsa/alsa.conf`.
 * Search for `defaults.ctl.card 0` and replace it with `defaults.ctl.card 1`.
 * Search for `defaults.pcm.card 0` and replace it with `defaults.pcm.card 1`.
 * Search for `defaults.pcm.device 0` and replace it with `defaults.pcm.device 1`.
