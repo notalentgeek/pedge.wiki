@@ -12,7 +12,7 @@
 * Click "Create".
 * Wait until installation finished.
 * Copy IP address.
-* In terminal run this command `ssh root@<paste IP address>`.
+* In terminal run this command `ssh root@<paste_ip_address>`.
 * In terminal type "yes" then ENTER.
 * In terminal run this command `adduser pedge`.
 * In terminal type "asd" for password twice in invisible forms.
@@ -25,5 +25,6 @@
 * In terminal type nothing then ENTER for all upcoming forms.
 * Wait until installation finished.
 * Open web browser.
-* Go to https://<paste IP address>:5000 for web server.
-* Go to http://<paste IP address>:8080 for database server.
+* Copy IP address.
+* Go to https://paste_ip_address:5000 for web server.
+* Go to http://paste_ip_address:8080 for database server.
