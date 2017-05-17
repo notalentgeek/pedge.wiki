@@ -1,16 +1,3 @@
-# Change directory to `/home/pi`
-* In terminal copy-paste this command.
-```
-cd /home/pi
-```
-
-# Update and upgrade packages
-* In terminal copy-paste these commands.
-```
-yes | sudo DEBIAN_FRONTEND=noninteractive apt-get -yq update
-yes | sudo DEBIAN_FRONTEND=noninteractive apt-get -yq upgrade
-```
-
 # Prevent screen saver
 ### Configure `/etc/kbd/config`
 #### Command level instruction
@@ -24,41 +11,8 @@ sudo sed -ie "s/POWERDOWN_TIME=30/POWERDOWN_TIME=0/g" /etc/kbd/config
 #### Software level instruction
 * __*Start timer.*__
 * In terminal run `sudo nano /etc/kbd/config`.
-* Search for `BLANK_TIME=30` and replace it with `BLANK_TIME=0`.
-* Search for `POWERDOWN_TIME=30` and replace it with `POWERDOWN_TIME=0`.
-* __*Stop timer and report to patron.*__
-
-### Configure LightDM
-#### Command level instruction
-* __*Start timer.*__
-* In terminal copy-paste this command.
-```
-sudo sed -ie "s/#xserver-command=X/xserver-command=X -s 0 -dpms/g" /etc/lightdm/lightdm.conf
-```
-* __*Stop timer and report to patron.*__
-#### Software level instruction
-* __*Start timer.*__
-* In terminal run `sudo nano /etc/lightdm/lightdm.conf`.
-* Search for `#xserver-command=X` and replace it with `xserver-command=X -s 0 -dpms`.
-* __*Stop timer and report to patron.*__
-
-### Configure LXSession in `/etc/xdg/lxsession/LXDE-pi/autostart`
-#### Command level instruction
-* __*Start timer.*__
-* In terminal copy-paste this command.
-```
-sudo /bin/sh -c 'printf "\n@xset s noblank\n@xset s off\n@xset -dpms" >> /etc/xdg/lxsession/LXDE-pi/autostart'
-```
-* __*Stop timer and report to patron.*__
-#### Software level instruction
-* __*Start timer.*__
-* In terminal run `sudo nano /etc/lightdm/lightdm.conf`.
-* Add these lines.
-```
-@xset s noblank
-@xset s off
-@xset -dpms
-```
+* Search for `BLANK_TIME=0`.
+* Search for `POWERDOWN_TIME=0`.
 * __*Stop timer and report to patron.*__
 
 ### Configure LXSession in `/etc/xdg/lxsession/LXDE/autostart`
@@ -79,37 +33,6 @@ sudo /bin/sh -c 'printf "\n@xset s noblank\n@xset s off\n@xset -dpms" >> /etc/xd
 @xset -dpms
 ```
 * __*Stop timer and report to patron.*__
-
-# Setup `pyalsaaudio`
-### Install packages
-* In terminal copy-paste this command.
-```
-yes | sudo DEBIAN_FRONTEND=noninteractive apt-get -yq install gcc libasound2-dev python3-dev
-```
-
-### Download `pyalsaaudio` source codes
-* In terminal copy-paste this command.
-```
-git clone https://github.com/larsimmisch/pyalsaaudio.git
-```
-
-### Change directory to `/home/pi/pyalsaaudio`
-* In terminal copy-paste this command.
-```
-cd /home/pi/pyalsaaudio
-```
-
-### Compile `pyalsaaudio` source codes
-* In terminal copy-paste this command.
-```
-python3 setup.py build
-```
-
-### Install `pyalsaaudio` source codes
-* In terminal copy-paste this command.
-```
-python3 setup.py install
-```
 
 # Setup LIRC
 ### Install packages
@@ -264,18 +187,15 @@ LIRCMD_CONF=\"\"
 ```
 sudo rm /etc/lirc/lircd.conf
 ```
-* __*Stop timer and report to patron.*__
 
 ### Create IR dictionary
 #### Command level instruction
-* __*Start timer.*__
 * In terminal copy-paste this command.
 ```
 sudo /bin/sh -c 'printf "\n# Please make this file available to others\n# by sending it to <lirc@bartelmus.de>\n#\n# this config file was automatically generated\n# using lirc-0.9.0-pre1(default) on Sat Jan  7 22:45:56 2017\n#\n# contributed by \n#\n# brand:                       /home/pi/lircd.conf\n# model no. of remote control: \n# devices being controlled by this remote:\n#\nbegin remote\n  name  pysoc\n  bits           13\n  flags RC5|CONST_LENGTH\n  eps            30\n  aeps          100\n  one           924   840\n  zero          924   840\n  plead         970\n  gap          113287\n  toggle_bit_mask 0x0\n      begin codes\n          KEY_1                    0x1001\n          KEY_2                    0x1002\n          KEY_3                    0x1003\n      end codes\nend remote" > /etc/lirc/lircd.conf'
 ```
 * __*Stop timer and report to patron.*__
 #### Software level instruction
-* __*Start timer.*__
 * In terminal run `sudo nano /etc/lirc/lircd.conf`.
 * Add these lines.
 ```
@@ -319,7 +239,6 @@ sudo /etc/init.d/lirc stop
 ```
 
 ### Start LIRC service
-* __*Start timer.*__
 * In terminal copy-paste this command.
 ```
 sudo /etc/init.d/lirc start
@@ -438,21 +357,6 @@ export PATH
 ```
 sudo pip install pyaudio
 ```
-* __*Stop timer and report to patron.*__
-
-### Install PyAudio package from `pip3`
-* __*Start timer.*__
-* In terminal copy-paste this command.
-```
-sudo pip3 install pyaudio
-```
-* __*Stop timer and report to patron.*__
-
-### Delete `pip` cache
-* In terminal copy-paste this command.
-```
-sudo rm -rf /home/pi/.cache/pip
-```
 
 # Setup USB audio driver
 ### Create Alsa run command for system - wide USB audio driver
@@ -504,37 +408,19 @@ ctl.!default{
 * __*Start timer.*__
 * In terminal copy-paste these commands.
 ```
-sudo sed -ie "s/defaults.ctl.card 0/defaults.ctl.card 1/g" /usr/share/alsa/alsa.conf
-sudo sed -ie "s/defaults.pcm.card 0/defaults.pcm.card 1/g" /usr/share/alsa/alsa.conf
-sudo sed -ie "s/defaults.pcm.device 0/defaults.pcm.device 1/g" /usr/share/alsa/alsa.conf
-sudo sed -ie "s/defaults.pcm.subdevice 0/defaults.pcm.subdevice -1/g" /usr/share/alsa/alsa.conf
+sudo sed -ie "s/defaults.ctl.card 0/defaults.ctl.card 1/g" /usr/share/alsa/alsa.conf &&
+sudo sed -ie "s/defaults.pcm.card 0/defaults.pcm.card 1/g" /usr/share/alsa/alsa.conf &&
+sudo sed -ie "s/defaults.pcm.device 0/defaults.pcm.device 1/g" /usr/share/alsa/alsa.conf &&
+sudo sed -ie "s/defaults.pcm.subdevice 0/defaults.pcm.subdevice -1/g" /usr/share/alsa/alsa.conf &&
 sudo sed -ie "s/defaults.pcm.subdevice 1/defaults.pcm.subdevice -1/g" /usr/share/alsa/alsa.conf
 ```
 * __*Stop timer and report to patron.*__
 #### Software level instruction
 * __*Start timer.*__
 * In terminal run `sudo nano /usr/share/alsa/alsa.conf`.
-* Search for `defaults.ctl.card 0` and replace it with `defaults.ctl.card 1`.
-* Search for `defaults.pcm.card 0` and replace it with `defaults.pcm.card 1`.
-* Search for `defaults.pcm.device 0` and replace it with `defaults.pcm.device 1`.
-* Search for `defaults.pcm.subdevice 0` and replace it with `defaults.pcm.subdevice -1`.
-* Search for `defaults.pcm.subdevice 1` and replace it with `defaults.pcm.subdevice -1`.
+* Search for `defaults.ctl.card 1`.
+* Search for `defaults.pcm.card 1`.
+* Search for `defaults.pcm.device 1`.
+* Search for `defaults.pcm.subdevice -1`.
+* Search for `defaults.pcm.subdevice -1`.
 * __*Stop timer and report to patron.*__
-
-# Install packages from `pip3`
-* In terminal copy-paste this command.
-```
-yes | sudo pip3 install -r /home/pi/pedge/requirement/raspbian_jessie.txt
-```
-
-# Delete `pip` cache
-* In terminal copy-paste this command.
-```
-sudo rm -rf /home/pi/.cache/pip
-```
-
-# Reboot
-* In terminal copy-paste this command.
-```
-reboot
-```
